@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>E-Commerce Portfolio</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="header" role="banner">
+            <div class="header-inner">
+                <div class="logo">E-com<span class="dot"></span></div>
+                <nav class="nav" role="navigation" aria-label="Main navigation">
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <div class="row">
+                    <button class="cta" onclick="document.getElementById('cart-btn').click()">Cart <span id="cart-count">0</span></button>
+                    <button id="themeToggle" class="btn-outline" aria-pressed="false" title="Toggle theme">🌙</button>
+                    <button class="mobile-toggle" aria-expanded="false" aria-controls="mobileNav" id="mobileToggle">☰</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="hero container" aria-labelledby="hero-title">
+                <div>
+                    <h1 id="hero-title">Build a beautiful e‑commerce portfolio</h1>
+                    <p>Fast, responsive, accessible — built with modern CSS best practices. Showcase products, collect orders, and display workflows.</p>
+                    <div class="hero-cta">
+                        <a class="cta" href="products.html">Browse Products</a>
+                        <a class="btn btn-outline" href="#about">Learn More</a>
+                    </div>
+                </div>
+                <div class="card media" aria-hidden="true">🛍️</div>
+            </section>
+
+            <section class="container">
+                <div class="section-title">
+                    <h2>Featured Products</h2>
+                    <a href="products.html" class="btn-outline">View all</a>
+                </div>
+                <div id="products" class="products-grid">
+                    <!-- products injected by script.js -->
+                </div>
+            </section>
+
+            <section class="container">
+                <h2>Testimonials</h2>
+                <div class="features">
+                    <div class="feature">
+                        <h4>"Amazing service"</h4>
+                        <p>Great quality and fast delivery. Highly recommended.</p>
+                    </div>
+                    <div class="feature">
+                        <h4>"Five stars"</h4>
+                        <p>Beautifully designed site and easy checkout.</p>
+                    </div>
+                    <div class="feature">
+                        <h4>"Customer support"</h4>
+                        <p>Support answered my questions quickly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container">
+                <h2>FAQ</h2>
+                <div class="card" style="padding:16px">
+                    <h4>How do I return an item?</h4>
+                    <p class="muted">Contact us via the contact page and include your order id. We'll guide you through return steps.</p>
+                    <h4>Do you ship internationally?</h4>
+                    <p class="muted">Yes — shipping costs vary by destination.</p>
+                </div>
+            </section>
+
+            
+
+            <section id="portfolio" class="container">
+                <h2>About This Portfolio</h2>
+                <p>This demo uses:</p>
+                <ul>
+                    <li>CSS variables, grid & flexbox for layout</li>
+                    <li>Responsive design and accessible components</li>
+                    <li>Vanilla JavaScript for cart state persisted in localStorage</li>
+                </ul>
+            </section>
+        </main>
+
+        
+        <!-- Checkout Modal -->
+        <div id="checkout-modal" class="modal" aria-hidden="true">
+            <div class="modal-content" role="dialog" aria-modal="true">
+               
+                <h2>Checkout</h2>
+                <form id="checkout-form">
+                    <div class="form-grid">
+                        <input class="input" name="name" placeholder="Full name" required />
+                        <input class="input" name="email" type="email" placeholder="Email" required />
+                        <textarea name="address" placeholder="Shipping address" required></textarea>
+                    </div>
+                    <div id="order-summary" style="margin-top:12px"></div>
+                    <button type="submit" class="cta">Place Order</button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="container footer" role="contentinfo">
+            <p>&copy; 2025 Ecom. Built with HTML, CSS, and JS.</p>
+        </footer>
+
+        <script src="script.js"></script>
+        <script>
+            // Mobile nav toggle (progressive enhancement)
+            const mobileToggle = document.getElementById('mobileToggle');
+            mobileToggle?.addEventListener('click', () => {
+                const nav = document.querySelector('.nav');
+                const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+                mobileToggle.setAttribute('aria-expanded', String(!expanded));
+                if (nav) nav.style.display = expanded ? '' : 'flex';
+            });
+        </script>
+    </body>
+</html>
